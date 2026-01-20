@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-inter: Inter, sans-serif;
+  --font-arimo: Arimo, sans-serif;
+  --font-outfit: Outfit, sans-serif;
+
+  --color-primary-background-dark: #121820; /* dark navy background */
+    --color-primary-foreground-dark: #1A2332; /* surface - lighter navy */
+    --color-primary-supporting-dark: #2F3641; /* surface-2 - even lighter */
+
+  --color-primary-background-light: #CFCFD4; /* slightly darker bg */
+    --color-primary-foreground-light: #DEDFE5; /* surface original */
+    --color-primary-supporting-light: #E7E8ED; /* surface-2 original */
+
+  /* Surface hierarchy (3 levels) */
+  --color-surface-card-bg-dark: #181C23;
+  --color-surface-card-border-dark: #2a2f36;
+  --color-surface-card-shadow-dark: rgba(0, 0, 0, 0.30);
+  --color-surface-card-bg-light: #cbcbd0;
+  --color-surface-card-border-light: #bebec3;
+  --color-surface-card-shadow-light: rgba(0, 0, 0, 0.15);
+  
+  --color-surface-subcard-bg-dark: #171A1F;
+  --color-surface-subcard-border-dark: #232830;
+  --color-surface-subcard-shadow-dark: rgba(0, 0, 0, 0.40);
+  --color-surface-subcard-accent-dark: #75654a;
+  --color-surface-subcard-bg-light: #c9c9ce;
+  --color-surface-subcard-border-light: #bababf;
+  --color-surface-subcard-shadow-light: rgba(0, 0, 0, 0.12);
+  --color-surface-subcard-accent-light: #dbcab1;
+  
+  --color-surface-field-bg-dark: #1a2028;
+  --color-surface-field-border-dark: #383d44;
+  --color-surface-field-bg-light: #cbcbd0;
+  --color-surface-field-border-light: #b6b6bb;
+  
+  --color-divider-dark: #2a2f36;
+  --color-divider-light: #bababf;
+
+  /* Spacing scale */
+  --spacing-card-padding: 20px;
+  --spacing-row-gap: 16px;
+  --spacing-section-gap: 32px;
+  --spacing-header-gap: 20px;
+  --spacing-subcard-padding: 16px;
+
+  /* Typography hierarchy */
+  --font-size-section-title: 18px;
+  --font-weight-section-title: 700;
+  --font-size-field-label: 16px;
+  --font-weight-field-label: 500;
+  --font-size-placeholder: 16px;
+
+  --color-text-dark: #E8EBF0;
+  --color-text-muted-dark: rgba(232,235,240,0.65);
+
+  --color-text-light: #0E0E0E;
+  --color-text-muted-light: rgba(14,14,14,0.72);
+
+  --color-border-dark: rgba(232,235,240,0.08);
+  --color-border-light: rgba(14,14,14,0.10);
+
+  --color-accent-dark: #EEC27D;
+  --color-accent-light: #EEC27D;
+  
+  --color-accent-secondary-dark: #9D7EED;
+  --color-accent-secondary-light: #6B6DE6;
+  
+  /* Default border for inputs */
+  --color-input-border-dark: #3A424D;
+  --color-input-border-light: #c5c6cc;
+  
+  /* Active/focus state backgrounds */
+  --color-active-bg-dark: #251f12;
+  --color-active-bg-gradient-start-dark: #251f12;
+  --color-active-bg-gradient-end-dark: #2d2414;
+  --color-active-bg-light: #f5e6cc;
+  --color-active-bg-gradient-start-light: #f5e6cc;
+  --color-active-bg-gradient-end-light: #eed9b3;
+  
+  /* Component backgrounds (textfields, dropdowns, dropzones) - lighter */
+  --color-component-bg-gradient-start-dark: rgba(230, 240, 255, 0.06);
+  --color-component-bg-gradient-end-dark: rgba(230, 240, 255, 0.08);
+  --color-component-bg-gradient-start-light: rgba(0, 5, 25, 0.08);
+  --color-component-bg-gradient-end-light: rgba(0, 5, 25, 0.12);
+  
+  /* Dropdown option backgrounds (non-transparent) */
+  --color-dropdown-option-bg-dark: #1a2028;
+  --color-dropdown-option-bg-light: #c9c9ce;
+  
+  /* Main background gradients - subtle */
+  --color-main-bg-gradient-start-dark: #0D1217;
+  --color-main-bg-gradient-mid1-dark: #0F141A;
+  --color-main-bg-gradient-mid2-dark: #10161C;
+  --color-main-bg-gradient-end-dark: #12171E;
+  --color-main-bg-gradient-start-light: #d0d1d6;
+  --color-main-bg-gradient-mid1-light: #c3c4ca;
+  --color-main-bg-gradient-mid2-light: #cacbd1;
+  --color-main-bg-gradient-end-light: #dcdde3;
+  
+  /* Section box gradients - lighter */
+  --color-section-box-gradient-start-dark: #111820;
+  --color-section-box-gradient-end-dark: #161d28;
+  --color-section-box-gradient-start-light: #dcdde3;
+  --color-section-box-gradient-end-light: #e5e6eb;
+  
+  /* Glow effects */
+  --color-glow-accent-dark: rgba(232, 184, 109, 0.25);
+  --color-glow-accent-inner-dark: rgba(232, 184, 109, 0.15);
+  --color-glow-accent-light: rgba(232, 184, 109, 0.25);
+  --color-glow-accent-inner-light: rgba(232, 184, 109, 0.15);
+
+  --color-hover-dark: #0EA5E9;
+  --color-hover-light: #0EA5E9;
+
+  --color-error: #9d3535;
+  --color-error-glow: rgba(157, 53, 53, 0.18);
+  --color-error-bg-gradient-start: #261616;
+  --color-error-bg-gradient-end: #2e1818;
+
+  /* Aliases (light defaults) */
+  --color-bg: var(--color-primary-background-light);
+  --color-surface: var(--color-primary-foreground-light);
+  --color-surface-2: var(--color-primary-supporting-light);
+
+  --color-surface-card-bg: var(--color-surface-card-bg-light);
+  --color-surface-card-border: var(--color-surface-card-border-light);
+  --color-surface-card-shadow: var(--color-surface-card-shadow-light);
+  --color-surface-subcard-bg: var(--color-surface-subcard-bg-light);
+  --color-surface-subcard-border: var(--color-surface-subcard-border-light);
+  --color-surface-subcard-shadow: var(--color-surface-subcard-shadow-light);
+  --color-surface-subcard-accent: var(--color-surface-subcard-accent-light);
+  --color-surface-field-bg: var(--color-surface-field-bg-light);
+  --color-surface-field-border: var(--color-surface-field-border-light);
+  --color-divider: var(--color-divider-light);
+
+  --color-text: var(--color-text-light);
+  --color-text-muted: var(--color-text-muted-light);
+  --color-border: var(--color-border-light);
+
+  --color-accent: var(--color-accent-light);
+  --color-accent-secondary: var(--color-accent-secondary-light);
+  --color-input-border: var(--color-input-border-light);
+  --color-active-bg: var(--color-active-bg-light);
+  --color-active-bg-gradient-start: var(--color-active-bg-gradient-start-light);
+  --color-active-bg-gradient-end: var(--color-active-bg-gradient-end-light);
+  --color-component-bg-gradient-start: var(--color-component-bg-gradient-start-light);
+  --color-component-bg-gradient-end: var(--color-component-bg-gradient-end-light);
+  --color-main-bg-gradient-start: var(--color-main-bg-gradient-start-light);
+  --color-main-bg-gradient-mid1: var(--color-main-bg-gradient-mid1-light);
+  --color-main-bg-gradient-mid2: var(--color-main-bg-gradient-mid2-light);
+  --color-main-bg-gradient-end: var(--color-main-bg-gradient-end-light);
+  --color-section-box-gradient-start: var(--color-section-box-gradient-start-light);
+  --color-section-box-gradient-end: var(--color-section-box-gradient-end-light);
+  --color-glow-accent: var(--color-glow-accent-light);
+  --color-glow-accent-inner: var(--color-glow-accent-inner-light);
+
+  --color-hover: var(--color-hover-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--color-primary-background-dark);
+    --color-surface: var(--color-primary-foreground-dark);
+    --color-surface-2: var(--color-primary-supporting-dark);
+
+    --color-surface-card-bg: var(--color-surface-card-bg-dark);
+    --color-surface-card-border: var(--color-surface-card-border-dark);
+    --color-surface-card-shadow: var(--color-surface-card-shadow-dark);
+    --color-surface-subcard-bg: var(--color-surface-subcard-bg-dark);
+    --color-surface-subcard-border: var(--color-surface-subcard-border-dark);
+    --color-surface-subcard-shadow: var(--color-surface-subcard-shadow-dark);
+    --color-surface-subcard-accent: var(--color-surface-subcard-accent-dark);
+    --color-surface-field-bg: var(--color-surface-field-bg-dark);
+    --color-surface-field-border: var(--color-surface-field-border-dark);
+    --color-divider: var(--color-divider-dark);
+
+    --color-text: var(--color-text-dark);
+    --color-text-muted: var(--color-text-muted-dark);
+    --color-border: var(--color-border-dark);
+
+    --color-accent: var(--color-accent-dark);
+    --color-accent-secondary: var(--color-accent-secondary-dark);
+    --color-input-border: var(--color-input-border-dark);
+    --color-active-bg: var(--color-active-bg-dark);
+    --color-active-bg-gradient-start: var(--color-active-bg-gradient-start-dark);
+    --color-active-bg-gradient-end: var(--color-active-bg-gradient-end-dark);
+    --color-component-bg-gradient-start: var(--color-component-bg-gradient-start-dark);
+    --color-component-bg-gradient-end: var(--color-component-bg-gradient-end-dark);
+    --color-main-bg-gradient-start: var(--color-main-bg-gradient-start-dark);
+    --color-main-bg-gradient-mid1: var(--color-main-bg-gradient-mid1-dark);
+    --color-main-bg-gradient-mid2: var(--color-main-bg-gradient-mid2-dark);
+    --color-main-bg-gradient-end: var(--color-main-bg-gradient-end-dark);
+    --color-section-box-gradient-start: var(--color-section-box-gradient-start-dark);
+    --color-section-box-gradient-end: var(--color-section-box-gradient-end-dark);
+    --color-glow-accent: var(--color-glow-accent-dark);
+    --color-glow-accent-inner: var(--color-glow-accent-inner-dark);
+
+    --color-error: #CB2424;
+    --color-error-glow: #A53636;
+
+    --color-hover: var(--color-hover-dark);
+
+    color-scheme: dark;
+  }
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-inter);
+}
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.4);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 165, 233, 0.6);
+  background-clip: padding-box;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 1.25em;
+  height: 1.25em;
+  accent-color: var(--color-accent);
+  border-radius: 6px;
+  background-color: var(--color-surface-2);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  position: relative;
+  box-shadow: none;
+  transition: background-color 120ms ease;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--color-accent);
+}
+
+input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  width: 0.35em;
+  height: 0.7em;
+  border: 0.16em solid transparent;
+  border-top: 0;
+  border-left: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%) rotate(45deg);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+input[type="checkbox"]:checked::after {
+  border-color: #ffffff;
+  opacity: 1;
+}
+
+/* Reusable glow and active state classes */
+.glow-accent {
+  box-shadow: 0 0 6px 3px var(--color-glow-accent);
+  border-radius: 0.35em;
+}
+
+.glow-error {
+  box-shadow: 0 0 6px 3px var(--color-error-glow);
+  border-radius: 0.35em;
+}
+
+.input-active .spin-button {
+  color: var(--color-accent);
+  background: linear-gradient(315deg, var(--color-active-bg-gradient-start) 0%, var(--color-active-bg-gradient-end) 100%);
+  border-left-color: var(--color-accent);
+}
+
+.input-active .spin-button:first-child {
+  border-top-color: var(--color-accent);
+  border-right-color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.input-active .spin-button:last-child {
+  border-right-color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Number input spin buttons styling */
+input[type="number"].custom-number-input::-webkit-inner-spin-button,
+input[type="number"].custom-number-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  width: 2.5em;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  cursor: pointer;
+  background: linear-gradient(315deg, var(--color-component-bg-gradient-start) 0%, var(--color-component-bg-gradient-end) 100%);
+  border-left: 1px solid var(--color-input-border);
+  border-radius: 0 0.35em 0.35em 0;
+  opacity: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+input[type="number"].custom-number-input {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  padding-right: 3em;
+  position: relative;
+}
+
+/* Custom spin button container */
+.number-input-wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.spin-button-container {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 2.5em;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  border-radius: 0 0.35em 0.35em 0;
+  overflow: hidden;
+}
+
+.spin-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: all;
+  transition: all 120ms ease;
+  background: linear-gradient(315deg, var(--color-component-bg-gradient-start) 0%, var(--color-component-bg-gradient-end) 100%);
+  color: var(--color-text);
+  font-size: 0.75em;
+  user-select: none;
+  border-left: 1px solid var(--color-input-border);
+  border-radius: 0 0.35em 0.35em 0;
+}
+
+.spin-button:first-child {
+  border-top: 1px solid var(--color-input-border);
+  border-right: 1px solid var(--color-input-border);
+  border-bottom: 1px solid var(--color-input-border);
+  border-radius: 0 0.35em 0 0;
+}
+
+.spin-button:last-child {
+  border-right: 1px solid var(--color-input-border);
+  border-bottom: 1px solid var(--color-input-border);
+  border-radius: 0 0 0.35em 0;
+}
+
+.spin-button:hover {
+  color: var(--color-accent);
+  background: linear-gradient(315deg, var(--color-active-bg-gradient-start) 0%, var(--color-active-bg-gradient-end) 100%);
+  border-left-color: var(--color-accent);
+}
+
+.spin-button:first-child:hover {
+  border-top-color: var(--color-accent);
+  border-right-color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.spin-button-container:has(.spin-button:last-child:hover) .spin-button:first-child {
+  border-bottom-color: var(--color-accent);
+}
+
+.spin-button:last-child:hover {
+  border-right-color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.spin-button:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}

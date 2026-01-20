@@ -1,0 +1,71 @@
+{
+    "Bench_Workbench": {
+        "name": "Workbench",
+        "extra_fields": {
+            "types": ["Survival", "Tools", "Crafting", "Tinkering"],
+            "max-tiers": 3
+        }
+    },
+    "Bench_Alchemy": {
+        "name": "Alchemist's Workbench",
+        "extra_fields": {
+            "types": ["Combat Potions", "Misc Potions", "Bombs"],
+            "max-tiers": 2
+        }
+    },
+    "Bench_Arcane": {
+        "name": "Arcanist's Workbench",
+        "extra_fields": {
+            "types": ["Portals", "Misc"]
+        }
+    },
+    "Bench_Armour": {
+        "name": "Armorers's Workbench",
+        "extra_fields": {
+            "types": ["Head", "Chest", "Hands", "Legs", "Shield"],
+            "max-tiers": 3
+        }
+    },
+    "Bench_Builders": {
+        "name": "Builders's Workbench"
+    },
+    "Bench_Cooking": {
+        "name": "Chef's Stove",
+        "extra_fields": {
+            "types": ["Prepared", "Baked", "Ingredients"]
+        }
+    },
+    "Bench_Farming": {
+        "name": "Farmer's Workbench",
+        "extra_fields": {
+            "types": ["Farming", "Seeds", "Saplings", "Essence", "Planters", "Decorative"],
+            "max-tiers": 10
+        }
+    },
+    "Bench_Furnace": {
+        "name": "Furnace"
+    },
+    "Bench_Furniture": {
+        "name": "Furniture Workbench",
+        "extra_fields": {
+            "types": ["Furniture_Storage", "Furniture_Beds", "Furniture_Lighting", "Furniture_Pottery", "Furniture_Textiles", "Furniture_Village_Walls", "Furniture_Misc", "Furniture_Seasonal"]
+        }
+    },
+    "Bench_Weapon": {
+        "name": "Blacksmith's Anvil",
+        "extra_fields": {
+            "types": ["Weapon_Sword", "Weapon_Mace", "Weapon_Battleaxe", "Weapon_Daggers", "Weapon_Bow"],
+            "max-tiers": 3
+        }
+    },
+    "Bench_Tannery": {
+        "name": "Tanning Rack",
+        "extra_fields": {
+            "types": ["Weapon_Sword", "Weapon_Mace", "Weapon_Battleaxe", "Weapon_Daggers", "Weapon_Bow"],
+            "max-tiers": 3
+        }
+    },
+    "Bench_Salvage": {
+        "name": "Salvager's Workbench"
+    }
+}
